@@ -94,3 +94,7 @@ Recaps select the latest requested messages strictly before the command message,
 ## Who said this?
 
 Everyone can use `/whosaidthis` in a group. A native Telegram quiz shows an exact saved quote with 3–4 author-name choices. The answer appears after your guess; voting closes automatically after 45 seconds, even if the bot restarts. One round per minute per group, with the last 20 quotes excluded. Quotes must be at least 10 minutes old, 20–220 characters, and contain at least four words. Links, mentions, long digit strings, commands and text attributed to multiple names are skipped. Requires three distinct saved author names. Names are the display names stored when messages were received. No AI calls are needed.
+
+## Sticker count
+
+Reply to any sticker with `/stickercount`. Counts exact `file_unique_id` observations in the current group, deduplicated by message ID and persisted separately from the 1,000-text-message window. No image downloads or AI calls. Counts begin when tracking is first activated in that group. Replies to old stickers identify them without counting the old message as a new use. `/stickercount https://t.me/c/GROUP/MESSAGE` also works for sticker messages already recorded in this group. Earlier history and uses missed while offline are not included; counts are observed uses, not all-time totals.
