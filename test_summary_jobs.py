@@ -108,7 +108,7 @@ class SummaryJobs(unittest.IsolatedAsyncioTestCase):
 
     def test_slang_boundaries_and_context_hints(self):
         for text in ('abe dalle idhar aa', 'dalley mat ban', 'ye banda bhadwa hai', 'aand mat kha', 'nalle ka lafda'):
-            self.assertIn('Relevant Hindi slang meanings', bot.translation_instructions(text))
+            self.assertIn('Relevant slang meanings', bot.translation_instructions(text))
         hints = bot.translation_instructions('and then we met')
         self.assertNotIn('aand/tatte:', hints)
         self.assertIn('not abuse', bot.translation_instructions('Use DALL-E for AI images'))
