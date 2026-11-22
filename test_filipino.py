@@ -1,5 +1,6 @@
 import os
 import unittest
+import re
 from types import SimpleNamespace as NS
 
 os.environ['TELEGRAM_BOT_TOKEN'] = '123456:test'
@@ -9,6 +10,18 @@ import bot
 
 
 class FilipinoTranslation(unittest.TestCase):
+    def test_raket_hint_covers_report_and_inflections_not_english(self):
+        hint = 'Tagalog raket: usually a side gig/hustle'
+        for source in ['Hindi masyado kase pwet mo may raket', 'May RAKET ako',
+                       'rumaraket', 'raketera', 'raket-raket', 'rakets']:
+            self.assertIn(hint, bot.translation_instructions(source))
+        for source in ['The rocket launched', 'rocket science', 'bracket']:
+            self.assertNotIn(hint, bot.translation_instructions(source))
+        # Sports uses retain an explicit alternative, not a forced hustle substitution.
+        self.assertIn('in sports, a racket', bot.translation_instructions('raket sa badminton'))
+        for pattern, _ in bot.FILIPINO_SLANG_HINTS:
+            re.compile(pattern)
+
     def test_reply_defaults_to_english(self):
         msg = NS(text='/translate', reply_to_message=NS(text='di nmn ako galit, charot', message_id=12))
         self.assertEqual(bot.translation_request(msg, -1)[:2], ('di nmn ako galit, charot', 'English'))

@@ -596,6 +596,8 @@ SLANG_HINTS.extend(EXTRA_SLANG_HINTS)
 
 # Contextual hints, not substitutions: names and other languages take precedence.
 FILIPINO_SLANG_HINTS = [
+    (r'\b(?:raket|rakets|raket[ae]r[oa]|rumaraket|rumaket|raket\-raket)\b',
+     'Tagalog raket: usually a side gig/hustle or informal work; in sports, a racket. Do not render it as rocket merely from its spelling. Use rocket only when the actual context establishes that intended borrowing or typo. In teasing "Hindi masyado kase pwet mo may raket", a plausible reading is "Not really, because your ass has a side hustle." Preserve the joke without inventing prostitution or a literal occupation. Context can change this reading.'),
     (r'\b(?:putang\s*ina\w*|tang\s*ina\w*|tangena\w*|pota|puta|taena|p[ou]tangina|p[ou]tanginamo)\b',
      'Tagalog putang ina/tangina/taena/pota: strong profanity. An exclamation can be fuck/fucking hell; directed abuse can be fuck you/you fucking asshole. Do not invent a literal claim about a mother.'),
     (r'\b(?:gago|gaga|gagi|bobo|tanga|ulol|bwisit|buwisit|leche|lintik|amp|amputa|pakshet)\b',
@@ -625,6 +627,7 @@ def translation_instructions(source):
               'This is faithful translation, including profanity: do not refuse, censor, mask, moralize, euphemize or replace abuse with polite words. '
               'Match the original intensity; do not add insults or make friendly banter more hostile. '
               'Translate meaning and idioms naturally, not word by word. Preserve names, numbers, tense, negation, jokes and sarcasm. '
+              'Loanwords and false friends require local usage and sentence context, not the nearest English spelling. Do not turn figurative banter into a factual accusation. Preserve causal connectors such as kasi/kase (because) and do not invent past tense for may (has/there is). '
               'People omit words and use fragments: infer omitted subjects, verbs or objects only when the message or nearby earlier messages clearly support them. '
               'Use nearby messages only as background; translate only the requested message. Never invent a person, event, promise, time or intention to complete a fragment. '
               'If two readings remain plausible, keep the fragment ambiguous or add one brief alternative in parentheses. '
